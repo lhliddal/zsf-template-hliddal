@@ -1,4 +1,76 @@
 {
   "schemaVersion": 1,
-  "archives": []
+  "archives": [
+    {
+      "id": "analysis2-fs2026",
+      "title": "Analysis 2",
+      "drawingNumber": "AN · FS26",
+      "version": "3.6.10",
+      "semester": "FS 2026",
+      "updatedAt": "2026-09-15T12:52:38Z",
+      "description": "Analysis 2 in mein System übertragen für eine schnelle und direkte Nutzung unter Prüfungsdruck.",
+      "stage": "layout-final",
+      "diagram": "analysis",
+      "repositoryUrl": "https://github.com/lhliddal/eth-analysis2-zsf-fs2026-hliddal",
+      "pdfUrl": "https://github.com/lhliddal/eth-analysis2-zsf-fs2026-hliddal/releases/download/v3.6.10/analysis2_fs2026_hliddal.pdf",
+      "latexUrl": "https://github.com/lhliddal/eth-analysis2-zsf-fs2026-hliddal/archive/refs/tags/v3.6.10.zip"
+    },
+    {
+      "id": "informatik2-fs2026",
+      "title": "Informatik 2",
+      "drawingNumber": "IN · FS26",
+      "version": "3.5.2",
+      "semester": "FS 2026",
+      "updatedAt": "2026-09-15T12:48:49Z",
+      "description": "Informatik 2 in mein System übertragen für Theoriefragen und Programmieraufgaben: Code-Skelette, klare Begriffe und schnelle Entscheidungskriterien.",
+      "stage": "layout-final",
+      "diagram": "informatics",
+      "repositoryUrl": "https://github.com/lhliddal/eth-informatik2-zsf-fs2026-hliddal",
+      "pdfUrl": "https://github.com/lhliddal/eth-informatik2-zsf-fs2026-hliddal/releases/download/v3.5.2/info2_fs2026_hliddal.pdf",
+      "latexUrl": "https://github.com/lhliddal/eth-informatik2-zsf-fs2026-hliddal/archive/refs/tags/v3.5.2.zip"
+    },
+    {
+      "id": "linalg-fs2026",
+      "title": "Lineare Algebra",
+      "drawingNumber": "LA · FS26",
+      "version": "3.8.4",
+      "semester": "FS 2026",
+      "updatedAt": "2026-09-15T12:52:41Z",
+      "description": "Lineare Algebra in mein System übertragen für schnelle Orientierung und direkte Anwendung in der Prüfung.",
+      "stage": "layout-final",
+      "diagram": "linalg",
+      "repositoryUrl": "https://github.com/lhliddal/eth-linalg-zsf-fs2026-hliddal",
+      "pdfUrl": "https://github.com/lhliddal/eth-linalg-zsf-fs2026-hliddal/releases/download/v3.8.4/linalg_fs2026_hliddal.pdf",
+      "latexUrl": "https://github.com/lhliddal/eth-linalg-zsf-fs2026-hliddal/archive/refs/tags/v3.8.4.zip"
+    },
+    {
+      "id": "maschko-fs2026",
+      "title": "Maschinenkonstruktion",
+      "drawingNumber": "MK · FS26",
+      "version": "3.3.3",
+      "semester": "FS 2026",
+      "updatedAt": "2026-09-15T12:48:34Z",
+      "description": "Maschinenkonstruktion in mein System übertragen und für eine schnelle, direkte Nutzung in der Prüfung überarbeitet. Ein zusätzliches Farbsystem für Variablen hilft, Fehler zu vermeiden und spürbar Zeit zu sparen: Die Prüfung steht unter enormem Zeitdruck und erfordert sehr viele, teils zusammengesetzte Formeln.",
+      "credits": "Fachliche Grundlage: Liv Erne und Silvio Seiz.",
+      "stage": "layout-final",
+      "diagram": "design",
+      "repositoryUrl": "https://github.com/lhliddal/eth-maschko-zsf-fs2026-hliddal",
+      "pdfUrl": "https://github.com/lhliddal/eth-maschko-zsf-fs2026-hliddal/releases/download/v3.3.3/maschko_fs2026_hliddal.pdf",
+      "latexUrl": "https://github.com/lhliddal/eth-maschko-zsf-fs2026-hliddal/archive/refs/tags/v3.3.3.zip"
+    },
+    {
+      "id": "physik1-fs2026",
+      "title": "Physik 1",
+      "drawingNumber": "PH · FS26",
+      "version": "3.8.3",
+      "semester": "FS 2026",
+      "updatedAt": "2026-09-15T12:49:32Z",
+      "description": "Physik-1-Zusammenfassung von Grund auf neu aufgebaut, damit Formeln, Konzepte und typische Zusammenhänge in der Prüfung schnell auffindbar und direkt nutzbar sind.",
+      "stage": "layout-final",
+      "diagram": "physics",
+      "repositoryUrl": "https://github.com/lhliddal/eth-physik1-zsf-fs2026-hliddal",
+      "pdfUrl": "https://github.com/lhliddal/eth-physik1-zsf-fs2026-hliddal/releases/download/v3.8.3/physik1_fs2026_hliddal.pdf",
+      "latexUrl": "https://github.com/lhliddal/eth-physik1-zsf-fs2026-hliddal/archive/refs/tags/v3.8.3.zip"
+    }
+  ]
 }
