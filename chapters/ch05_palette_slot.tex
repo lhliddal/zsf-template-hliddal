@@ -1,0 +1,87 @@
+% Living Showcase: Abbildungen, Plots und Side-by-side (Palette Slot 5).
+\StartChapter[ch:figures]{Abbildungen und Layout}
+
+\SubsectionBar[sec:fig-helpers]{Bild-Makros}
+\ZSFindex{ZSFfig}
+\ZSFindex{ZSFfigside}
+
+\ZSFfig[width=0.34]{example-image-a}{Ein Bild, optional skaliert\ZSFTitleTag{ZSFfig}}%
+  {width und height sind Schlüssel wie überall; ohne sie greifen die zentralen Vorbelegungen.}
+
+\ZSFfigside[width=0.27]{example-image-a}{Bild links, Text rechts\ZSFTitleTag{ZSFfigside}}{%
+  Der erste Wert bestimmt den Bildanteil, der Rest gehört dem Text.}
+
+\ZSFfigside[width=0.27, container=def]{example-image-a}%
+  {Skizze zur Aussage\ZSFTitleTag{container=def}}{%
+  \ZSFkeyword*{container=def} trägt dieselbe Geometrie in einer
+  \ZSFkeyword*{defbox}: für die Aussage mit Skizze statt der Abbildung mit
+  Text. Spart den handgebauten Dreisatz aus Box, Split und Bild.}
+
+\ZSFfig{example-image-a,example-image-b,example-image-c}%
+  {Dasselbe Makro, mehrere Pfade\ZSFTitleTag{ZSFfig}}%
+  {Eine Pfadliste ergibt eine Reihe; die Breite folgt der Anzahl.}
+
+\SubsectionBar[sec:plot]{Plot ohne externe Datei}
+\ZSFindex{figbox}
+
+\begin{figbox}[Diagramm direkt im Dokument\ZSFTitleTag{figbox + pgfplots}]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      width=\linewidth,
+      height=\ZSFfigMaxHeight,
+      axis lines=middle,
+      xmin=-2.2, xmax=2.2,
+      ymin=-0.3, ymax=4.5,
+      samples=40,
+      ticks=none
+    ]
+      \addplot[color=\chaptercolor, very thick, domain=-2:2]{x^2};
+      % Relative Achsenkoordinaten statt absoluter: die Beschriftung bleibt
+      % dadurch garantiert innerhalb der Box und trifft die freie Fläche
+      % zwischen den Parabelästen, statt am Rand abgeschnitten zu werden.
+      \node[\chaptercolor, font=\ZSFfontDiagramLabel, anchor=center]
+        at (rel axis cs:0.68,0.78) {ZSFfontDiagramLabel};
+      % Zweite Stufe: die gedrängte Zusatzangabe, die neben der regulären
+      % Marke stehen muss, ohne sie zu verdecken.
+      \node[MutedTextColor, font=\ZSFfontDiagramLabelSmall, anchor=center]
+        at (rel axis cs:0.68,0.62) {ZSFfontDiagramLabelSmall};
+    \end{axis}
+  \end{tikzpicture}
+  \ZSFfigcaption{Zwei Beschriftungsstufen statt lokalem \textbackslash tiny:
+    die reguläre Marke und die gedrängte Zusatzangabe. Für ein ganzes Bild
+    lässt sich die Stufe einmal als font-Option der tikzpicture setzen.}
+\end{figbox}
+
+% Kreuzprobe: \ZSFimage ist auf die Tabellenzelle vorbelegt (ch04 führt das
+% vor). Hier steht dasselbe Makro in einer figbox und muss das Budget einer
+% Abbildung bekommen. Ohne diese Stelle prüft die Showcase jeden Baustein nur
+% in SEINEM Kontext — und ein zu klein gesetztes Bild bricht keinen Build.
+\begin{figbox}[Dasselbe Bild-Makro, anderer Container\ZSFTitleTag{ZSFimage in figbox}][align=center]
+  \ZSFimage[width=0.55]{example-image-b}
+  \ZSFfigcaption{In einer Tabellenzelle passt \textbackslash ZSFimage in eine
+    Zeile, hier füllt es einen Block. Das Höhenbudget gehört dem Container,
+    nicht dem Bild.}
+\end{figbox}
+
+\begin{defbox}[Derselbe Regler, mit Kopfzeile\ZSFTitleTag{split}][split=0.34]
+  \centering Formel
+  \tcblower
+  \ZSFkeyword*{split} ist ein Regler wie jeder andere und gilt deshalb auch
+  auf einer Box mit Titel — vorher brauchte es dafür eine Verschachtelung.
+\end{defbox}
+
+\begin{splitbox}[split=0.34, splitalign=center]
+  \centering linker Block
+  \tcblower
+  \ZSFkeyword{splitbox} ordnet zwei beliebige Inhaltsblöcke ohne sichtbaren
+  Rahmen nebeneinander an; \ZSFkeyword*{split} legt den linken Anteil fest,
+  \ZSFkeyword*{splitalign} die Ausrichtung der Hälften zueinander.
+\end{splitbox}
+
+\begin{splitbox}[split=0.34, splitalign=bottom]
+  \centering linker Block
+  \tcblower
+  Dieselbe Box auf Grundlinie statt Mitte. Formel neben Erklärung will meist
+  die Mitte, Diagramm neben Legende die Oberkante.
+\end{splitbox}

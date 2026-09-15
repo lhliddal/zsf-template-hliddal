@@ -1,0 +1,209 @@
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+
+% ── Platz: Grundgrösse, Dichte, Zeilenhöhe, Umbruchreserve ───────────
+% Müssen VOR styles/30_layout_spacing stehen.
+%
+% Drei Hebel, drei verschiedene Fragen — bewusst nicht einer:
+%   Grundgrösse   wie gross die Schrift ist
+%   Dichte        wie viel Leerraum zwischen den Blöcken liegt
+%   Zeilenhöhe    wie eng die Zeilen aufeinander folgen
+% Sie sind getrennt, weil unterschiedlich riskant: Abstände sind Leerraum und
+% vertragen jede Skalierung, Zeilenhöhe enthält die Schrift selbst — nur in
+% kleinen Schritten senken und danach das PDF auf kollidierende Formelzeilen
+% prüfen.
+%
+% Die Grundgrösse des Satzes. Leer = die Klassenoption aus main.tex
+% (\documentclass[8pt]). Nimmt den ganzen Schriftsatz mit — Klassenstufen,
+% Titel- und Balkengrössen, Diagramm-Beschriftungen —, sodass die Verhältnisse
+% erhalten bleiben. Erreicht auch Grössen, die extsizes nicht als Klassenoption
+% anbietet (7pt). Der grösste der drei Hebel: ~30 % Fläche zwischen 8pt und 7pt.
+% \def\ZSFBodyFontSize{7pt}       % leer = Klassengrösse (8pt)
+% \def\ZSFDensityFactor{0.85}     % 1    = Referenz, kleiner = dichter
+% \def\ZSFLeadingFactor{0.92}     % 0.95 = Referenz, kleiner = enger
+%
+% Wie laut die verbindende Prosa neben dem Bausteininhalt steht — ein
+% ROLLEN-Faktor auf die Grundgrösse, für blanken Text zwischen den
+% Strukturmakros, `runintext` und das Register. Boxen, Tabellen, Balken und
+% Titel bleiben unberührt. In einer box-lastigen ZSF trägt die Box den
+% prüfungsrelevanten Inhalt und die Prosa verbindet ihn — dann darf sie eine
+% Stufe leiser stehen. 0.875 = 7pt bei 8pt Grundgrösse.
+% \def\ZSFFlowTextScale{0.875}    % 1 = wie der Bausteininhalt
+%
+% Bereichsfaktoren multiplizieren den globalen Faktor für IHREN Bereich —
+% für ZSF, die ungleich verteilt sind (box-lastig vs. textlastig).
+% \def\ZSFDensityBoxes{1}         % Innen-/Aussenabstände der Inhaltsboxen
+% \def\ZSFDensityText{1}          % Absatzabstand im Fliesstext
+% \def\ZSFDensityTables{1}        % Zell- und Zeilenabstand in Tabellen
+% \def\ZSFDensityStructure{1}     % Polsterung und Abstände der Titelbalken
+%
+% Freiraum, der vor einem Titelbalken übrig sein muss, sonst bricht die
+% Spalte davor um. Grösser = Balken stehen seltener knapp am Spaltenfuss.
+% \def\ZSFBreakReserveFactor{1}   % 1 = Referenz
+%
+% Der Abstand NACH einem Titelbalken — der ganze Abstand bis zum ersten
+% Block darunter, Fliesstext wie Box. Eigener Regler und nicht Teil von
+% \ZSFDensityStructure: Wie eng eine Überschrift an ihrem Inhalt klebt, ist
+% eine Bindungs-Entscheidung und keine Frage der Gesamtdichte — in einer
+% ZSF mit vielen kurzen Abschnitten will man ihn enger als alles andere.
+% \def\ZSFBarGapFactor{1}         % 1 = Referenz (3pt), kleiner = enger
+%
+% Freiraum am Satzspiegel-Fuss für das Footer-Overlay. Die Referenz misst die
+% Footer-Ziffer plus Inset plus einen Blockabstand und ist bewusst grosszügig;
+% kleiner heisst mehr Spaltenhöhe auf JEDER Seite bei knapperem, aber weiter
+% freiem Fuss. Ein Faktor und kein Mass, damit die Messung einer geänderten
+% Footer-Schrift weiter folgt.
+% \def\ZSFFooterClearanceFactor{1} % 1 = Referenz, kleiner = mehr Spaltenhöhe
+%
+% Schriftgrösse der Diagramm-Beschriftung — beide Stufen gemeinsam
+% (\ZSFfontDiagramLabel und \ZSFfontDiagramLabelSmall). Kleiner für Fächer mit
+% vielen gedrängten Zeichnungen; die zwei Stufen bleiben dabei unterscheidbar.
+% Ein ROLLEN-Faktor: Er multipliziert die Grundgrösse für diese eine Rolle,
+% statt sie zu ersetzen — wie die Bereichsfaktoren bei der Dichte.
+% \def\ZSFDiagramLabelScale{0.85} % 1 = Referenz, kleiner = kleinere Labels
+
+\input{styles/00_packages}
+\input{styles/10_math}
+
+% ── Formelsatz: Summen- und Limes-Grenzen ────────────────────────────
+% side = neben dem Zeichen (spart Höhe), stack = darüber/darunter,
+% auto = LaTeX entscheidet nach Kontext.
+% \SetZSFsumMode{auto}            % auto | side | stack
+% \SetZSFlimMode{auto}            % auto | side | stack
+
+\ifdefined\ZSFShowcaseMode
+  \input{styles/11_math_advanced}
+  \input{styles/12_plots}
+\else
+  % \input{styles/11_math_advanced} % opt-in: LinAlg/Analysis
+  % \input{styles/12_plots}         % opt-in: pgfplots-Diagramme
+\fi
+\input{styles/20_tables}
+
+% ── Tabellen: Zebra-Ton ──────────────────────────────────────────────
+% Default folgt der Kapitelfarbe. Ein fester Ton macht Tabellen über alle
+% Kapitel hinweg gleich — sinnvoll, wenn die Kapitelfarbe schon woanders trägt.
+% \SetZSFzebraBG{\TableZebraColor}
+
+\input{styles/30_layout_spacing}
+\input{styles/40_colors_structure}
+\input{styles/50_typography_semantics}
+
+% ── Marker-Darstellung ───────────────────────────────────────────────
+% Default: \ZSFkeyword und \ZSFlabel beide schlicht fett, ohne Farbe.
+% Inline-Betonung im Fliesstext trägt bewusst KEINE Kapitelfarbe — sie brächte
+% Unruhe in den Absatz und sagte nichts, was die Seite nicht ohnehin zeigt.
+% Farbe bleibt den Flächen, den Verweisen und den Formel-Markern vorbehalten.
+% Umstellen heisst GENAU diese eine Zeile, nie ein Kapitel:
+% \renewcommand{\ZSFkeywordStyle}[1]{\textbf{#1}}
+% \renewcommand{\ZSFlabelStyle}[1]{\textbf{#1}}
+% Dritter Marker derselben Familie: die Hervorhebung der Kernaussage.
+% \renewcommand{\ZSFhlStyle}[1]{{\bfseries #1}}
+
+% ── Grössenfarben: Farbe als Identität einer Grösse ──────────────────
+% Für Fächer, in denen dieselben Grössen über das ganze Dokument hinweg in
+% Formeln auftauchen (Kraft, Moment, Spannung, Durchmesser …). Eine Farbe
+% gehört dann im ganzen Dokument EINER Grösse — beim Zusammensetzen einer
+% Formel sieht man sofort, welche Grösse wo landet.
+%
+% Nicht zu verwechseln mit \ZSFmhlA..D: Die sind POSITIONAL (»erster Strang«,
+% »Ziel«) und gelten innerhalb einer Herleitung.
+%
+% Zwölf Slots; ein doppelt vergebener bricht ab (eine Farbe, die zwei Grössen
+% bedeutet, sagt nichts mehr aus). Wo das Fach keine wiederkehrenden Grössen
+% hat, bleibt der Block leer und es ändert sich nichts.
+% \ZSFDeclareQuantity{Kraft}{1}   % danach in Kapiteln: \ZSFqKraft{F}
+% \ZSFDeclareQuantity{Moment}{5}  % danach:              \ZSFqMoment{M}
+%
+% Hauptschalter — nimmt alle Grössenfarben zurück (z.B. für S/W-Druck),
+% ohne die Deklarationen zu entfernen:
+% \ZSFQuantityColorsOff
+
+% ── Eigener Ton: eine wiederkehrende Farbwelt fürs Fach ──────────────
+% `tone` hat drei mitgelieferte Werte (chapter, neutral, warn). Braucht das
+% Fach eine WIEDERKEHRENDE visuelle Kategorie, die keiner davon trägt (ein
+% Beispiel-Block, ein Merksatz), ist die Antwort ein weiterer Ton — keine
+% weitere Box. Nach der Deklaration gilt `tone=beispiel` auf JEDER Box.
+%
+% Alle neun Rollen sind Pflicht: Eine offene Rolle bricht mit einer Meldung ab,
+% statt still die Farbe eines fremden Tons zu erben.
+%
+% Sparsam — ein Ton bedeutet im ganzen Dokument dasselbe und ist kein Weg, einer
+% einzelnen Box eine Wunschfarbe zu geben.
+% \ZSFDeclareTone{beispiel}{
+%   accent       = ChapterColor3,   titleback   = ChapterColor3,
+%   titletext    = white,           loudback    = ChapterColor3Light!12,
+%   quietback    = ChapterColor3Light!12,
+%   emphasisback = ChapterColor3Light!30,
+%   framesoft    = ChapterColor3Light!35,
+%   framestrong  = ChapterColor3,   framehard   = ChapterColor3,
+% }
+\ifdefined\ZSFShowcaseMode
+  % Nur für die Living Showcase: init_project.sh entfernt den Marker, ein
+  % Fach-Fork startet damit ohne Deklarationen.
+  \ZSFDeclareQuantity{Kraft}{1}
+  \ZSFDeclareQuantity{Weg}{2}
+  \ZSFDeclareQuantity{Moment}{5}
+\fi
+
+\input{styles/55_readability}
+
+% ── Fliesstext: Flattersatz ──────────────────────────────────────────
+% \ZSFReadableBodyOn ist der Default, weil die ~50 mm schmalen Spalten im
+% Blocksatz entweder trennen oder Wortzwischenräume aufblähen müssen.
+% \ZSFReadableBodyOff             % zurück zu Blocksatz
+
+\input{styles/60_boxes}
+\ifdefined\ZSFShowcaseMode
+  \input{styles/65_code_style}
+  \input{styles/66_index}
+  \ZSFIndexShowPageNumbertrue       % Template-Standard: Abschnitt · (S. Seite)
+  \input{styles/67_code_comments}
+\else
+  % \input{styles/65_code_style}    % opt-in: Informatik
+  % \input{styles/66_index}         % opt-in: Stichwortverzeichnis
+  % \input{styles/67_code_comments} % opt-in: annotierte Code-Zeilen
+  %
+  % ── Index-Locator (nur mit aktivem 66_index) ───────────────────────
+  % true (Default): "6.2 · (S. 4)" — Abschnittsnummer plus Druckseite.
+  % false: nur die Abschnittsnummer.
+  % \ZSFIndexShowPageNumberfalse
+\fi
+\input{styles/75_pdf_identity}
+\input{styles/70_document_settings}

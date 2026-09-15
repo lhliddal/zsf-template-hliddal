@@ -1,0 +1,31 @@
+name: Release PDF
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: SemVer-Komponente
+        required: true
+        default: patch
+        type: choice
+        options:
+          - patch
+          - minor
+          - major
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.repository }}
+  queue: max
+
+jobs:
+  release:
+    uses: ./.github/workflows/release-reusable.yml
+    with:
+      bump: ${{ github.event_name == 'workflow_dispatch' && inputs.bump || 'patch' }}
+      release_sha: ${{ github.sha }}

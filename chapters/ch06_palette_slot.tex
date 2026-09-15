@@ -1,0 +1,49 @@
+% Living Showcase: Struktur, Navigation und Inline-Semantik (Palette Slot 6).
+\StartChapter[ch:semantics]{Navigation und Semantik}
+
+\SubsectionBar[sec:markers]{Scan-Anker im Inhalt}
+\ZSFindex{Scan-Anker}
+\ZSFindex{Fernverweis}
+
+\begin{runintext}
+  Ein \ZSFkeyword{Schlagwort} ist der primäre Scan-Anker. Die
+  \ZSFhl{prüfungskritischste Aussage} darf zusätzlich hervorgehoben werden.
+  \ZSFdanger{Vorzeichen prüfen} markiert eine lokale Gefahr.
+  \ZSFconclusion{Das Resultat ist sofort auffindbar.}
+\end{runintext}
+
+\begin{defbox}[Fett ohne Fachbegriff-Semantik][weight=quiet]
+  \ZSFlabel{ZSFlabel:} eine neutrale Beschriftung — Listenkopf, Zeilenmarke,
+  Linksammlung. Kein Registereintrag. Sie sieht aus wie \ZSFkeyword*{ZSFkeyword}
+  und ist es doch nicht: Der Unterschied liegt in der Bedeutung, nicht im Satz.
+  Inline-Betonung trägt bewusst keine Farbe — die bleibt den Flächen, den
+  Verweisen und den Formel-Markern.
+\end{defbox}
+
+\begin{defbox}[Navigierbarer Titel\ZSFTitleTag{ZSFTitleTag}]
+  Fernverweis zur Tabellenübersicht: \ZSFref{sec:table-header}. Kompakte
+  Zielnummer: \ZSFsectionref{sec:goal}. Ein Skriptverweis bleibt rechtsbündig.
+  \ZSFScriptRef{42}
+\end{defbox}
+
+\SubsectionBar*{Unnummerierte Struktur}
+
+\begin{defbox}[Sternvariante][weight=quiet]
+  \ZSFkeyword*{SubsectionBar*} schafft Orientierung ohne neuen Locator.
+\end{defbox}
+
+\SubsubsectionBar*{Unnummerierte dritte Ebene}
+
+\begin{runintext}
+  Nummerierte Kapitel, Abschnitte und Unterabschnitte liefern Labels für
+  papierfeste Verweise; Sternvarianten bleiben rein visuell.
+\end{runintext}
+
+\SubsectionBar[sec:readability]{Lesbarkeit in schmalen Spalten}
+\ZSFindex{Lesbarkeit}
+
+\begin{runintext}
+  Flattersatz, Umbruch-Penalties und Microtype wirken automatisch. Mit
+  \ZSFkeyword*{ZSFbreak}, \ZSFkeyword*{ZSFnobreak} und
+  \ZSFkeyword*{ZSFallowbreak} bleiben gezielte Ausnahmen möglich.
+\end{runintext}
