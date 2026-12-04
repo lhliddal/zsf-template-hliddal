@@ -88,6 +88,22 @@
       "repositoryUrl": "https://github.com/lhliddal/eth-analysis1-zsf-hs2025-hliddal",
       "pdfUrl": "https://github.com/lhliddal/eth-analysis1-zsf-hs2025-hliddal/releases/download/v1.0.0/analysis1_hs2025_hliddal.pdf",
       "latexUrl": "https://github.com/lhliddal/eth-analysis1-zsf-hs2025-hliddal/archive/refs/tags/v1.0.0.zip"
+    },
+    {
+      "id": "informatik1-hs2025",
+      "title": "Informatik I",
+      "drawingNumber": "IN I · HS25",
+      "version": "1.0.0",
+      "semester": "HS 2025",
+      "updatedAt": "2026-12-04T16:51:20Z",
+      "description": "Informatik I mit C++-Beispielen, Algorithmen, Datenstrukturen und ASCII-Tabelle.",
+      "stage": "layout-final",
+      "diagram": "informatics",
+      "sourceFormat": "typst",
+      "publicDownloads": true,
+      "repositoryUrl": "https://github.com/lhliddal/eth-informatik1-zsf-hs2025-hliddal",
+      "pdfUrl": "https://github.com/lhliddal/eth-informatik1-zsf-hs2025-hliddal/releases/download/v1.0.0/info1_hs2025_hliddal.pdf",
+      "latexUrl": "https://github.com/lhliddal/eth-informatik1-zsf-hs2025-hliddal/archive/refs/tags/v1.0.0.zip"
     }
   ]
 }
