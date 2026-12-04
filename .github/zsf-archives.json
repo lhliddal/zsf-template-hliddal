@@ -47,16 +47,16 @@
       "id": "maschko-fs2026",
       "title": "Maschinenkonstruktion",
       "drawingNumber": "MK · FS26",
-      "version": "3.3.3",
+      "version": "3.3.4",
       "semester": "FS 2026",
-      "updatedAt": "2026-09-15T12:48:34Z",
+      "updatedAt": "2026-12-04T17:00:11Z",
       "description": "Maschinenkonstruktion in mein System übertragen und für eine schnelle, direkte Nutzung in der Prüfung überarbeitet. Ein zusätzliches Farbsystem für Variablen hilft, Fehler zu vermeiden und spürbar Zeit zu sparen: Die Prüfung steht unter enormem Zeitdruck und erfordert sehr viele, teils zusammengesetzte Formeln.",
       "credits": "Fachliche Grundlage: Liv Erne und Silvio Seiz.",
       "stage": "layout-final",
       "diagram": "design",
       "repositoryUrl": "https://github.com/lhliddal/eth-maschko-zsf-fs2026-hliddal",
-      "pdfUrl": "https://github.com/lhliddal/eth-maschko-zsf-fs2026-hliddal/releases/download/v3.3.3/maschko_fs2026_hliddal.pdf",
-      "latexUrl": "https://github.com/lhliddal/eth-maschko-zsf-fs2026-hliddal/archive/refs/tags/v3.3.3.zip"
+      "pdfUrl": "https://github.com/lhliddal/eth-maschko-zsf-fs2026-hliddal/releases/download/v3.3.4/maschko_fs2026_hliddal.pdf",
+      "latexUrl": "https://github.com/lhliddal/eth-maschko-zsf-fs2026-hliddal/archive/refs/tags/v3.3.4.zip"
     },
     {
       "id": "physik1-fs2026",
