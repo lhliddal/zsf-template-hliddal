@@ -34,7 +34,8 @@ permissions:
 
 jobs:
   build-and-release:
-    runs-on: ubuntu-latest
+    # Keep the LaTeX toolchain used for the published archive PDFs.
+    runs-on: ubuntu-24.04
     outputs:
       pdf_name: ${{ steps.pdf.outputs.name }}
       release_tag: ${{ steps.version.outputs.tag }}
